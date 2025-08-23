@@ -20,3 +20,7 @@
 [![YouTube Video](https://img.youtube.com/vi/vRvH6MeCK3E/1.jpg)](https://www.youtube.com/watch?v=vRvH6MeCK3E)
 ### 7 - Clase Práctica
 [![YouTube Video](https://img.youtube.com/vi/_yZfx9zOOM0/1.jpg)](https://www.youtube.com/watch?v=_yZfx9zOOM0)
+### 8 - Clase Práctica
+[![YouTube Video](https://img.youtube.com/vi/WZiBzkjXFkk/1.jpg)](https://www.youtube.com/watch?v=WZiBzkjXFkk)
+### 9 - Clase Práctica
+[![YouTube Video](https://img.youtube.com/vi/NueYEZ4_unI/1.jpg)](https://www.youtube.com/watch?v=NueYEZ4_unI)
