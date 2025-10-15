@@ -8,6 +8,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Store } from '@ngrx/store';
+import { AppActions } from '../state/app.actions';
 
 @Component({
   selector: 'app-login',
@@ -30,6 +32,7 @@ export class Login {
   private auth = inject(Auth);
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
+  private store = inject(Store);
 
   constructor(private fb: FormBuilder) {
     this.loginForm = this.fb.group({
@@ -44,13 +47,19 @@ export class Login {
       const { username, password } = this.loginForm.value;
       
       if (this.auth.logIn(username, password)) {
+        const user = this.auth.getCurrentUser();
+        this.store.dispatch(AppActions.setUser({ user }));
         this.snackBar.open('Inicio de sesión exitoso', 'Cerrar', {
-          duration: 3000,
+          duration: 2000,
           horizontalPosition: 'right',
           verticalPosition: 'top',
           panelClass: ['snackbar-success']
         });
-        this.router.navigate(['/alumnos']);
+        
+        // Pequeño delay para asegurar que el estado se actualice
+        setTimeout(() => {
+          this.router.navigate(['/alumnos']);
+        }, 100);
       } else {
         this.snackBar.open('Credenciales incorrectas', 'Cerrar', {
           duration: 3000,

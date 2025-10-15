@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
+import { Store } from '@ngrx/store';
+import { AppActions } from '../../state/app.actions';
 
 export interface User {
   username: string;
@@ -20,7 +22,7 @@ export class Auth {
   private loggedUserSubject = new BehaviorSubject<User | null>(null);
   loggedUser$ = this.loggedUserSubject.asObservable();
 
-  constructor(private router: Router) {
+  constructor(private router: Router, private store: Store) {
     // Check if user is already logged in from localStorage (only in browser)
     if (typeof window !== 'undefined' && window.localStorage) {
       const savedUser = localStorage.getItem('currentUser');
@@ -47,6 +49,7 @@ export class Auth {
     this.loggedUserSubject.next(null);
     localStorage.removeItem('currentUser');
     this.router.navigate(['/login']);
+    this.store.dispatch(AppActions.clearUser());
   }
 
   getCurrentUser(): User | null {

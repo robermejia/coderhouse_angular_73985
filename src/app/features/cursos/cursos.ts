@@ -3,6 +3,9 @@ import { CommonModule } from '@angular/common';
 import { CursosAPI } from './cursos-api';
 import { Course, Student } from '../../../shared/entities'; // o desde donde lo crees
 import { StudentsTable } from '../../students-table/students-table';
+import { Store } from '@ngrx/store';
+import { selectAllCursos } from './state/cursos.reducer';
+import { CursosActions } from './state/cursos.actions';
 
 @Component({
   selector: 'app-cursos',
@@ -20,10 +23,11 @@ export class Cursos implements OnInit {
   alumnos: Student[] = [];
 
 
-  constructor(private cursosApi: CursosAPI) { }
+  constructor(private cursosApi: CursosAPI, private store: Store) { }
 
   ngOnInit(): void {
-    this.cursosApi.getCursos().subscribe(cursos => {
+    this.store.dispatch(CursosActions.load());
+    this.store.select(selectAllCursos).subscribe((cursos: Course[]) => {
       this.cursos = cursos;
       this.isLoading = false;
     });

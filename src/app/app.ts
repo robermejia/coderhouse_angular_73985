@@ -9,6 +9,8 @@ import { Navegacion } from '../shared/enums/enums';
 import { Student } from '../shared/entities';
 import { Footer } from './footer/footer';
 import { Auth } from './core/auth/auth';
+import { Store } from '@ngrx/store';
+import { AppActions } from './state/app.actions';
 
 
 @Component({
@@ -31,7 +33,7 @@ export class App {
   auth = inject(Auth);
   private router = inject(Router);
 
-  constructor(private http: HttpClient, private cdr: ChangeDetectorRef) { }
+  constructor(private http: HttpClient, private cdr: ChangeDetectorRef, private store: Store) { }
 
   ngOnInit(): void {
     // Verificar si el usuario está autenticado
@@ -39,6 +41,9 @@ export class App {
       this.router.navigate(['/login']);
       return;
     }
+
+    const user = this.auth.getCurrentUser();
+    this.store.dispatch(AppActions.setUser({ user }));
 
     this.http.get<Student[]>('mocks/students.json').subscribe(data => {
       this.students = data;

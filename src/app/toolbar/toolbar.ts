@@ -5,6 +5,9 @@ import { filter } from 'rxjs/operators';
 import { Bigtitle } from '../../shared/directives/bigtitle';
 import { Auth } from '../core/auth/auth';
 import { User } from '../core/auth/auth';
+import { Store } from '@ngrx/store';
+import { AppActions } from '../state/app.actions';
+import { selectTitle, selectUser } from '../state/app.selectors';
 
 @Component({
   selector: 'app-toolbar',
@@ -16,14 +19,14 @@ import { User } from '../core/auth/auth';
 export class Toolbar {
   private auth = inject(Auth);
   private router = inject(Router);
+  private store = inject(Store);
   
   currentTitle = 'AppCoderHouse';
   currentUser: User | null = null;
 
   constructor() {
-    this.auth.loggedUser$.subscribe(user => {
-      this.currentUser = user;
-    });
+    this.store.select(selectUser).subscribe(user => this.currentUser = user);
+    this.store.select(selectTitle).subscribe(title => this.currentTitle = title);
 
     // Obtener el título según la ruta actual
     this.router.events.pipe(
@@ -34,16 +37,11 @@ export class Toolbar {
   }
 
   private updateTitle(url: string): void {
-    if (url.includes('/alumnos')) {
-      this.currentTitle = 'Gestión de Alumnos';
-    } else if (url.includes('/cursos')) {
-      this.currentTitle = 'Gestión de Cursos';
-    } else if (url.includes('/inscripciones')) {
-      this.currentTitle = 'Gestión de Inscripciones';
-    } else if (url.includes('/usuarios')) {
-      this.currentTitle = 'Gestión de Usuarios';
-    } else {
-      this.currentTitle = 'AppCoderHouse';
-    }
+    const title = url.includes('/alumnos') ? 'Gestión de Alumnos'
+      : url.includes('/cursos') ? 'Gestión de Cursos'
+      : url.includes('/inscripciones') ? 'Gestión de Inscripciones'
+      : url.includes('/usuarios') ? 'Gestión de Usuarios'
+      : 'AppCoderHouse';
+    this.store.dispatch(AppActions.setTitle({ title }));
   }
 }
